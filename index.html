@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grace Kadiri · Business Intelligence Analyst</title>
+<meta name="description" content="Grace Kadiri, Business Intelligence Analyst and Analytics Engineer. Power BI, SQL, Python, dbt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F2F7F7;
+    --surface: #FFFFFF;
+    --teal: #168773;
+    --teal-dark: #0B4A50;
+    --teal-light: #DDEFEC;
+    --ink: #0E2A2E;
+    --ink-soft: #33504F;
+    --line: #D6E4E4;
+    --page-pad: clamp(1.25rem, 6vw, 7.5rem);
+    --sans: "Inter Tight", system-ui, sans-serif;
+    --serif: "Instrument Serif", Georgia, serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body { font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.6; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  em { font-family: var(--serif); font-style: italic; font-weight: 400; }
+
+  .wrap { max-width: 1680px; margin: 0 auto; padding-inline: var(--page-pad); }
+  section { scroll-margin-top: 6.5rem; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(242, 247, 247, 0.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.1rem; }
+  .logo { display: flex; align-items: center; gap: 0.8rem; font-size: 1.1rem; font-weight: 500; }
+  .logo-mark {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: var(--teal-dark); color: #fff;
+    display: grid; place-items: center; font-weight: 600; font-size: 1rem;
+  }
+  .nav-pill {
+    display: flex; gap: 0.25rem; padding: 0.35rem;
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid var(--line); border-radius: 999px;
+  }
+  .nav-pill a {
+    padding: 0.55rem 1.15rem; border-radius: 999px;
+    font-size: 1rem; color: var(--ink-soft);
+    transition: background 0.2s, color 0.2s;
+  }
+  .nav-pill a:hover { color: var(--teal-dark); }
+  .nav-pill a.active { background: var(--teal-dark); color: #fff; }
+  .cta {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--teal-dark); color: #fff;
+    padding: 0.85rem 1.5rem; border-radius: 999px; font-weight: 500;
+    transition: background 0.2s;
+  }
+  .cta:hover { background: var(--teal); }
+
+  /* Hero / About */
+  .hero {
+    display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 4rem;
+    align-items: center; padding-block: 4rem 2rem;
+  }
+  .hero h1 { font-size: clamp(3.2rem, 8vw, 7.5rem); font-weight: 600; letter-spacing: -0.04em; line-height: 0.98; margin: 0 0 1.5rem; }
+  .hero h1 em { display: block; color: var(--teal-dark); letter-spacing: -0.02em; }
+  .role { font-size: 1.25rem; color: var(--teal); }
+  .bio { font-size: 1.2rem; color: var(--ink-soft); max-width: 640px; margin-top: 1.25rem; }
+  .bio em { color: var(--ink); font-size: 1.3rem; }
+  .socials { display: flex; gap: 0.8rem; margin-top: 2rem; }
+  .socials a {
+    width: 50px; height: 50px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--surface); color: var(--teal-dark);
+    border: 1px solid var(--line);
+    transition: background 0.2s, color 0.2s;
+  }
+  .socials a:hover { background: var(--teal-dark); color: #fff; }
+  .socials svg { width: 20px; height: 20px; fill: currentColor; }
+  .photo {
+    width: 100%; aspect-ratio: 4 / 5; border-radius: 28px; object-fit: cover;
+    background: var(--teal-light);
+    box-shadow: 0 30px 60px rgba(11, 74, 80, 0.18);
+  }
+  .photo-fallback { display: none; align-items: center; justify-content: center; font-size: 5rem; font-weight: 600; color: var(--teal-dark); }
+
+  /* Section headings */
+  .kicker { font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--teal); }
+  h2 { font-size: clamp(2.2rem, 4.5vw, 3.6rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; margin-top: 0.75rem; }
+  h2 em { color: var(--teal-dark); }
+  .section-rule {
+    display: flex; align-items: center; gap: 1.25rem; margin-bottom: 2.5rem;
+    font-size: 0.8rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--teal-dark); font-weight: 500;
+  }
+  .section-rule::before { content: ""; flex: 1; height: 1px; background: #9DB9BB; }
+  .display { font-size: clamp(3rem, 7vw, 6.5rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1; margin: 0; }
+  .display em { letter-spacing: -0.02em; }
+  .section { padding-block: 4.5rem 1.5rem; }
+  .lead { font-size: 1.15rem; color: var(--ink-soft); max-width: 680px; margin-top: 1rem; }
+
+  /* Dark service cards */
+  .service.dark { background: var(--teal-dark); border-color: var(--teal-dark); }
+  .service.dark h3 { color: #fff; }
+  .service.dark .desc, .service.dark li { color: #CFE6E3; }
+  .service.dark .num { color: #9FD9CF; }
+  .service.dark li::before { background: #9FD9CF; }
+
+  /* Services */
+  .services { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin-top: 3rem; }
+  .service { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 2.25rem; }
+  .service .num { font-family: var(--serif); font-style: italic; font-size: 2rem; color: var(--teal); }
+  .service h3 { font-size: 1.35rem; font-weight: 600; letter-spacing: -0.01em; margin: 0.5rem 0 0.6rem; }
+  .service .desc { color: var(--ink-soft); }
+  .service ul { list-style: none; margin-top: 1.25rem; display: grid; gap: 0.55rem; }
+  .service li { display: flex; gap: 0.7rem; align-items: baseline; }
+  .service li::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--teal); transform: translateY(-2px); }
+
+  /* Process */
+  .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; margin-top: 3rem; }
+  .step { border-top: 2px solid var(--teal-dark); padding-top: 1.25rem; }
+  .step .num { font-family: var(--serif); font-style: italic; font-size: 1.8rem; color: var(--teal); }
+  .step h3 { font-size: 1.1rem; font-weight: 600; margin: 0.3rem 0 0.5rem; }
+  .step p { color: var(--ink-soft); font-size: 0.98rem; }
+
+  /* Stack */
+  .stack { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 3rem; }
+  .stack-group { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 2rem; }
+  .stack-group h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 1rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .chips span { background: var(--teal-light); color: var(--teal-dark); border-radius: 999px; padding: 0.4rem 0.95rem; font-size: 0.9rem; }
+
+  /* Projects */
+  .project { display: grid; grid-template-columns: 45fr 55fr; gap: 4rem; align-items: center; margin-top: 3.5rem; margin-bottom: 2rem; }
+  .project.flip { grid-template-columns: 55fr 45fr; }
+  .project.flip .project-text { order: 2; }
+  .label { font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-soft); }
+  .project h3 { font-size: clamp(1.7rem, 2.6vw, 2.2rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; color: var(--teal-dark); margin: 0.75rem 0 1rem; }
+  .project-text p { color: var(--ink-soft); font-size: 1.08rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0 2rem; }
+  .tags span { font-size: 0.85rem; color: var(--teal-dark); background: var(--teal-light); border-radius: 999px; padding: 0.35rem 0.9rem; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.8rem 1.5rem; border-radius: 999px;
+    background: var(--teal-dark); color: #fff; font-weight: 500;
+    transition: background 0.2s;
+  }
+  .btn:hover { background: var(--teal); }
+  .btn.outline { background: transparent; color: var(--teal-dark); border: 1.5px solid var(--teal-dark); }
+  .btn.outline:hover { background: var(--teal-dark); color: #fff; }
+  .project-image { border-radius: 24px; overflow: hidden; box-shadow: 0 30px 60px rgba(11, 74, 80, 0.18); transition: transform 0.3s; }
+  .project-image:hover { transform: translateY(-4px); }
+
+  /* Contact */
+  .contact { background: var(--teal-dark); color: #fff; border-radius: 32px; padding: clamp(2.5rem, 6vw, 5rem); text-align: center; margin-block: 3rem 4rem; }
+  .contact .kicker { color: #9FD9CF; }
+  .contact h2 em { color: #9FD9CF; }
+  .contact p { color: #CFE6E3; font-size: 1.15rem; max-width: 560px; margin: 1rem auto 2rem; }
+  .contact .buttons { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+  .contact .btn { background: #fff; color: var(--teal-dark); }
+  .contact .btn:hover { background: var(--teal-light); }
+  .contact .btn.outline { background: transparent; color: #fff; border-color: #fff; }
+  .contact .btn.outline:hover { background: #fff; color: var(--teal-dark); }
+
+  footer { color: var(--ink-soft); font-size: 0.9rem; padding-bottom: 2.5rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+
+  @media (max-width: 1100px) {
+    .header-inner { flex-wrap: wrap; row-gap: 0.75rem; }
+    section { scroll-margin-top: 9.5rem; }
+    .nav-pill { order: 3; width: 100%; overflow-x: auto; scrollbar-width: none; }
+    .nav-pill::-webkit-scrollbar { display: none; }
+    .nav-pill a { flex: none; padding: 0.45rem 0.95rem; font-size: 0.92rem; }
+    .steps { grid-template-columns: repeat(2, 1fr); }
+    .stack { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 860px) {
+    .hero, .project, .project.flip { grid-template-columns: 1fr; gap: 2.5rem; }
+    .hero .photo-col { order: -1; max-width: 280px; }
+    .project.flip .project-text { order: 0; }
+    .project .project-image { order: -1; }
+    .services, .steps { grid-template-columns: 1fr; }
+    .logo-name { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-inner">
+    <a href="#about" class="logo"><span class="logo-mark">GK</span><span class="logo-name">Grace Kadiri</span></a>
+    <nav class="nav-pill" aria-label="Main">
+      <a href="#about" class="active">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#stack">Stack</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="cta">Let's talk <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- About -->
+  <section id="about" class="hero">
+    <div>
+      <h1>Grace <em>Kadiri</em></h1>
+      <p class="role">Business Intelligence Analyst | Analytics Engineer</p>
+      <p class="bio">Insight is only as good as the data behind it. With 4+ years of experience in commercial and healthcare analytics, I've built automated end-to-end data workflows so teams can act on <em>numbers they trust.</em></p>
+      <div class="socials">
+        <a href="https://www.linkedin.com/in/grace-kadiri/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        </a>
+        <a href="https://github.com/Gracekadiri" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2.03c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.21.7.83.58A12 12 0 0 0 12 .3"/></svg>
+        </a>
+        <a href="https://x.com/gracemetrics_" target="_blank" rel="noopener" aria-label="X (Twitter)">
+          <svg viewBox="0 0 24 24"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64z"/></svg>
+        </a>
+        <a href="mailto:YOUR-EMAIL@example.com" aria-label="Email">
+          <svg viewBox="0 0 24 24"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5v-13zm2.3-.5L12 11.2 19.7 5H4.3zM20 6.6l-7.37 5.95a1 1 0 0 1-1.26 0L4 6.6v11.9c0 .28.22.5.5.5h15a.5.5 0 0 0 .5-.5V6.6z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="photo-col">
+      <img class="photo" src="images/grace.jpg" alt="Grace Kadiri"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="photo photo-fallback" aria-hidden="true">GK</div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="section">
+    <div class="section-rule"><span>Projects</span></div>
+    <h2 class="display">Featured <em>projects.</em></h2>
+
+    <article class="project">
+      <div class="project-text">
+        <p class="label">01 · Case study</p>
+        <h3>Partner Quarterly Business Report</h3>
+        <p>Consolidated five quarterly partner reports into one Power BI dashboard with row-level security, so each partner sees only its own data, and automated checks that block updates when data is missing.</p>
+        <div class="tags"><span>Power BI</span><span>DAX</span><span>Row-level security</span><span>Power Automate</span></div>
+        <a class="btn" href="https://github.com/Gracekadiri/Partner-Quarterly-Business-Report" target="_blank" rel="noopener">View case study <span aria-hidden="true">↗</span></a>
+      </div>
+      <a class="project-image" href="https://github.com/Gracekadiri/Partner-Quarterly-Business-Report" target="_blank" rel="noopener">
+        <img src="images/partner-qbr.png" alt="Partner QBR report pages and the data completeness alert email" loading="lazy">
+      </a>
+    </article>
+
+    <article class="project flip">
+      <div class="project-text">
+        <p class="label">02 · Case study</p>
+        <h3>Routine Immunisation Monitoring Pipeline</h3>
+        <p>Built a nightly pipeline that combines immunisation data for 9 LGAs from KoboToolbox and Airtable, models it in dbt, and feeds a Power BI dashboard and a weekly email flagging where to act.</p>
+        <div class="tags"><span>Python</span><span>dbt</span><span>PostgreSQL</span><span>GitHub Actions</span><span>Power BI</span></div>
+        <a class="btn" href="https://github.com/Gracekadiri/Community-Health-MEL-Pipeline" target="_blank" rel="noopener">View case study <span aria-hidden="true">↗</span></a>
+      </div>
+      <a class="project-image" href="https://github.com/Gracekadiri/Community-Health-MEL-Pipeline" target="_blank" rel="noopener">
+        <img src="images/pipeline.png" alt="Architecture diagram of the routine immunisation data pipeline" loading="lazy">
+      </a>
+    </article>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="section">
+    <div class="section-rule"><span>Services</span></div>
+    <h2 class="display">What I can <em>do for you.</em></h2>
+
+    <div class="services">
+      <article class="service">
+        <span class="num">01</span>
+        <h3>Business and healthcare analytics</h3>
+        <p class="desc">Analysing operational, commercial and programme data to show what's working, what isn't, why, and what to do next.</p>
+        <ul>
+          <li>Trend, variance and root-cause analysis</li>
+          <li>Operational performance and service utilisation analysis</li>
+          <li>Programme coverage and M&amp;E indicator tracking</li>
+          <li>Clear, actionable recommendations</li>
+        </ul>
+      </article>
+      <article class="service dark">
+        <span class="num">02</span>
+        <h3>Data visualisation and storytelling</h3>
+        <p class="desc">Turning raw data into intuitive, interactive dashboards that stakeholders can understand and act on.</p>
+        <ul>
+          <li>Interactive KPI dashboards</li>
+          <li>Executive and operational reporting views</li>
+          <li>Self-service reports for non-technical teams</li>
+          <li>Data storytelling for decision-makers</li>
+        </ul>
+      </article>
+      <article class="service dark">
+        <span class="num">03</span>
+        <h3>Automated insights and data pipelines</h3>
+        <p class="desc">Building automated pipelines that handle data cleaning, anomaly flagging and routine reporting workflows.</p>
+        <ul>
+          <li>Data ingestion and transformation from multiple sources</li>
+          <li>Automated data-quality checks and threshold alerts</li>
+          <li>Automated insights on trends, gaps and risks</li>
+          <li>Daily follow-up actions and reports sent to programme teams</li>
+        </ul>
+      </article>
+      <article class="service">
+        <span class="num">04</span>
+        <h3>Data governance and AI enablement</h3>
+        <p class="desc">Building data governance that grounds AI in agreed definitions, protects patient privacy and keeps AI-generated reports accurate.</p>
+        <ul>
+          <li>KPI and data dictionaries</li>
+          <li>Patient data privacy and NDPA 2023 compliance</li>
+          <li>Safe AI-use guidelines for health data</li>
+          <li>KPI definitions structured for AI tools like Copilot</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process" class="section">
+    <div class="section-rule"><span>Process</span></div>
+    <h2 class="display">How I <em>work.</em></h2>
+    <p class="lead">I start with the business question, prepare the data properly, and deliver reporting that fits into the end user's workflow.</p>
+
+    <div class="steps">
+      <div class="step"><span class="num">01</span><h3>Gather requirements</h3><p>Work with stakeholders to define the business question, the decisions it supports and the KPIs that measure it.</p></div>
+      <div class="step"><span class="num">02</span><h3>Prepare the data</h3><p>Bring together the sources, check quality and clean what's broken.</p></div>
+      <div class="step"><span class="num">03</span><h3>Model and analyse</h3><p>Build a reliable data model and find what's driving the numbers.</p></div>
+      <div class="step"><span class="num">04</span><h3>Build and validate</h3><p>Build the dashboard, report or pipeline and check every figure against the source.</p></div>
+      <div class="step"><span class="num">05</span><h3>Share and recommend</h3><p>Present the findings with clear recommendations, hand over documentation and automate recurring reporting.</p></div>
+    </div>
+  </section>
+
+  <!-- Stack -->
+  <section id="stack" class="section">
+    <div class="section-rule"><span>Tech stack</span></div>
+    <h2 class="display">My tech <em>stack.</em></h2>
+
+    <div class="stack">
+      <div class="stack-group">
+        <h3>Analytics and BI</h3>
+        <div class="chips"><span>Power BI</span><span>DAX</span><span>Power Query</span><span>Excel</span></div>
+      </div>
+      <div class="stack-group">
+        <h3>Data engineering</h3>
+        <div class="chips"><span>SQL</span><span>PostgreSQL</span><span>SQL Server</span><span>Python</span><span>dbt</span><span>Docker</span></div>
+      </div>
+      <div class="stack-group">
+        <h3>Automation and data collection</h3>
+        <div class="chips"><span>Power Automate</span><span>GitHub Actions</span><span>Git and GitHub</span><span>KoboToolbox</span><span>Airtable</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <h2 class="display">Let's <em>work together.</em></h2>
+    <p>I'm open to business intelligence and analytics engineering roles, remote or hybrid.</p>
+    <div class="buttons">
+      <a class="btn" href="mailto:YOUR-EMAIL@example.com">Email me</a>
+      <a class="btn outline" href="https://www.linkedin.com/in/grace-kadiri/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <footer><span>© 2026 Grace Kadiri</span><span>Built with HTML and GitHub Pages</span></footer>
+</main>
+
+<script>
+  const navLinks = document.querySelectorAll('.nav-pill a');
+  const sections = [...navLinks].map(link => document.querySelector(link.getAttribute('href')));
+
+  function setActive(id) {
+    navLinks.forEach(link => {
+      const isActive = link.getAttribute('href') === '#' + id;
+      link.classList.toggle('active', isActive);
+      if (isActive && window.innerWidth <= 1100) {
+        const bar = link.parentElement;
+        bar.scrollTo({ left: link.offsetLeft - bar.clientWidth / 2 + link.clientWidth / 2, behavior: 'smooth' });
+      }
+    });
+  }
+
+  function updateActive() {
+    const atBottom = window.innerHeight + window.scrollY >= document.body.scrollHeight - 4;
+    if (atBottom) { setActive('contact'); return; }
+    let current = sections[0].id;
+    sections.forEach(section => {
+      if (section.getBoundingClientRect().top <= window.innerHeight * 0.35) current = section.id;
+    });
+    setActive(current);
+  }
+
+  window.addEventListener('scroll', updateActive, { passive: true });
+  updateActive();
+</script>
+</body>
+</html>
