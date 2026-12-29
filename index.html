@@ -65,6 +65,8 @@
     transition: background 0.2s;
   }
   .cta:hover { background: var(--teal); }
+  .menu { display: contents; }
+  .menu-toggle { display: none; }
 
   /* Hero / About */
   .hero {
@@ -177,11 +179,28 @@
     .stack { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 1100px) {
-    .header-inner { flex-wrap: wrap; row-gap: 0.75rem; }
-    section { scroll-margin-top: 9.5rem; }
-    .nav-pill { order: 3; width: 100%; overflow-x: auto; scrollbar-width: none; }
-    .nav-pill::-webkit-scrollbar { display: none; }
-    .nav-pill a { flex: none; padding: 0.45rem 0.95rem; font-size: 0.92rem; }
+    section { scroll-margin-top: 6.5rem; }
+    /* mobile menu: hamburger opens a panel under the header */
+    .menu-toggle {
+      display: flex; flex-direction: column; justify-content: center; gap: 6px;
+      width: 48px; height: 48px; padding: 0 9px; border: 0; background: none; cursor: pointer;
+    }
+    .menu-toggle span { display: block; height: 2.5px; border-radius: 2px; background: var(--teal-dark); transition: transform 0.25s, opacity 0.2s; }
+    .menu-open .menu-toggle span:nth-child(1) { transform: translateY(8.5px) rotate(45deg); }
+    .menu-open .menu-toggle span:nth-child(2) { opacity: 0; }
+    .menu-open .menu-toggle span:nth-child(3) { transform: translateY(-8.5px) rotate(-45deg); }
+    .menu {
+      display: none; position: absolute; top: 100%; left: 0; right: 0;
+      background: var(--bg); border-bottom: 1px solid var(--line);
+      padding: 1rem clamp(1.5rem, 5vw, 3rem) 2rem;
+      box-shadow: 0 24px 40px rgba(11, 74, 80, 0.12);
+    }
+    .menu-open .menu { display: block; }
+    .menu .nav-pill { display: flex; flex-direction: column; gap: 0; padding: 0; background: none; border: 0; border-radius: 0; }
+    .menu .nav-pill a { padding: 0.85rem 0.25rem; border-radius: 0; font-size: 1.3rem; color: var(--ink-soft); }
+    .menu .nav-pill a.active { background: none; color: var(--teal-dark); font-weight: 600; }
+    .menu .cta { display: flex; justify-content: center; width: 100%; margin-top: 1.25rem; padding: 1rem 1.5rem; font-size: 1.1rem; }
+    .menu-open main, .menu-open footer { filter: blur(6px); pointer-events: none; }
     .steps { grid-template-columns: repeat(2, 1fr); }
     .stack { grid-template-columns: repeat(2, 1fr); }
   }
@@ -221,15 +240,20 @@
 <header>
   <div class="wrap header-inner">
     <a href="#about" class="logo"><span class="logo-mark">GK</span><span class="logo-name">Grace Kadiri</span></a>
-    <nav class="nav-pill" aria-label="Main">
-      <a href="#about" class="active">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#services">Services</a>
-      <a href="#process">Process</a>
-      <a href="#stack">Stack</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <a href="#contact" class="cta">Let's talk <span aria-hidden="true">↗</span></a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="menu" id="site-menu">
+      <nav class="nav-pill" aria-label="Main">
+        <a href="#about" class="active">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#stack">Stack</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="#contact" class="cta">Let's talk <span aria-hidden="true">↗</span></a>
+    </div>
   </div>
 </header>
 
@@ -361,7 +385,6 @@
   <section id="process" class="section">
     <div class="section-rule"><span>Process</span></div>
     <h2 class="display">How I <em>work.</em></h2>
-    <p class="lead">I start with the business question, prepare the data properly, and deliver reporting that fits into the end user's workflow.</p>
 
     <div class="steps">
       <div class="step"><span class="num">01</span><h3>Gather requirements</h3><p>Work with stakeholders to define the business question, the decisions it supports and the KPIs that measure it.</p></div>
@@ -418,10 +441,6 @@
     navLinks.forEach(link => {
       const isActive = link.getAttribute('href') === '#' + id;
       link.classList.toggle('active', isActive);
-      if (isActive && window.innerWidth <= 1100) {
-        const bar = link.parentElement;
-        bar.scrollTo({ left: link.offsetLeft - bar.clientWidth / 2 + link.clientWidth / 2, behavior: 'smooth' });
-      }
     });
   }
 
@@ -437,6 +456,18 @@
 
   window.addEventListener('scroll', updateActive, { passive: true });
   updateActive();
+
+  // mobile menu
+  const menuButton = document.querySelector('.menu-toggle');
+  function setMenu(open) {
+    document.body.classList.toggle('menu-open', open);
+    menuButton.setAttribute('aria-expanded', open);
+    menuButton.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  menuButton.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+  document.querySelectorAll('.menu a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  window.addEventListener('resize', () => { if (window.innerWidth > 1100) setMenu(false); });
 </script>
 </body>
 </html>
