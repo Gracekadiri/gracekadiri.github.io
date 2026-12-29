@@ -86,9 +86,10 @@
   }
   .socials a:hover { background: var(--teal-dark); color: #fff; }
   .socials svg { width: 20px; height: 20px; fill: currentColor; }
+  .photo-col { width: 100%; max-width: 360px; justify-self: end; }
   .photo {
-    width: 100%; aspect-ratio: 4 / 5; border-radius: 28px; object-fit: cover;
-    background: var(--teal-light);
+    width: 100%; aspect-ratio: 2 / 3; border-radius: 28px; object-fit: cover; object-position: center top;
+    background: #fff;
     box-shadow: 0 30px 60px rgba(11, 74, 80, 0.18);
   }
   .photo-fallback { display: none; align-items: center; justify-content: center; font-size: 5rem; font-weight: 600; color: var(--teal-dark); }
@@ -187,7 +188,7 @@
   @media (max-width: 860px) {
     .stack { grid-template-columns: 1fr; }
     .hero, .project, .project.flip { grid-template-columns: 1fr; gap: 2.5rem; }
-    .hero .photo-col { order: -1; max-width: 280px; }
+    .hero .photo-col { order: -1; max-width: 240px; justify-self: start; }
     .project.flip .project-text { order: 0; }
     .project .project-image { order: -1; }
     .services, .steps { grid-template-columns: 1fr; }
